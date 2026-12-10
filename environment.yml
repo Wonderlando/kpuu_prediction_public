@@ -1,0 +1,30 @@
+name: kpuu
+channels:
+  - conda-forge
+  - gurobi
+dependencies:
+  - python=3.13
+  - pandas=3.0
+  - numpy=2.5
+  - scikit-learn=1.9
+  - scipy=1.18
+  - statsmodels=0.15
+  - matplotlib=3.10
+  - umap-learn=0.5
+  - xgboost=3.4
+  - lightgbm=4.6
+  - gpy=1.15
+  - shap=0.52
+  - rdkit=2025.09
+  - ipykernel
+  - pytest
+  - dropbox
+  - python-dotenv
+  - openpyxl=3.1
+  # Mixed-integer solver for the sparse_regression models (src/sparse_regression.py). Not on
+  # conda-forge, so it comes from the vendor channel above; needs a Gurobi licence to run
+  - gurobi=13.0
+variables:
+  # Ignore packages pip-installed for the user (AppData\Roaming\Python\Python313 on Windows): Python
+  # puts them ahead of the environment's own, so they would silently replace the versions pinned above
+  PYTHONNOUSERSITE: "1"
